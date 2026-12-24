@@ -15,6 +15,12 @@ TromboneGuide: app que escuta uma música, detecta o tom (maior + relativa menor
 - **Detecção de tom:** cromagrama a partir do `AnalyserNode` + perfis Krumhansl-Kessler, agrupando cada tom maior com a sua relativa menor. Microfone sem tratamento de voz (echoCancellation/noiseSuppression/autoGainControl desligados).
 - **Som do sistema** (getDisplayMedia) só existe em Chrome/Edge no computador; no iPhone é impossível ouvir o áudio de outro app.
 
+## Estrutura do app
+
+- Rotas com `react-router` em **HashRouter** (`#/tom`), porque o GitHub Pages não redireciona rotas para o `index.html`. Rotas em `src/App.tsx`, layout em `src/layout/AppLayout.tsx`.
+- Menu definido em `src/navigation.tsx`. Áreas futuras entram no menu com `soon: true` (marca "Em breve") e uma página de "em breve", como `/aprender` ("Aprender de cabeça": exercícios práticos para fazer tudo sem o app).
+- Página inicial (`/`): botão central grande que leva à função principal, `/tom` (Descobrir o tom).
+
 ## Comandos (em `web/`)
 
 ```bash

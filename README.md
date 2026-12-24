@@ -2,7 +2,13 @@
 
 App para ajudar a tocar trombone: escuta a música que está tocando, descobre o **tom** (e a relativa menor), mostra os **graus** do campo harmônico e, a partir do estilo da música (gospel, samba, jazz…), traz a **teoria do que fazer** em cada grau.
 
-> **Fase atual:** página de teste da detecção de tom.
+## Páginas
+
+| Página | Rota | Situação |
+|---|---|---|
+| Início | `#/` | Menu e botão central que leva ao Descobrir o tom |
+| Descobrir o tom | `#/tom` | Pronta: tom, relativa menor e graus. Teoria por estilo em breve |
+| Aprender de cabeça | `#/aprender` | Em breve: exercícios práticos para fazer tudo isso sem o app |
 
 ## Como funciona a detecção de tom
 
@@ -39,6 +45,9 @@ Para testar no celular é preciso HTTPS (exigência do navegador para usar o mic
 
 ```
 web/                 Frontend (React + TypeScript + Vite + Ant Design)
+  src/pages/         Uma página por rota (Início, Descobrir o tom, Aprender)
+  src/layout/        Topo com menu (horizontal no PC, gaveta no celular)
+  src/navigation.tsx Itens do menu; "soon: true" marca o que é em breve
   src/audio/         Captura de áudio e cromagrama
   src/music/         Teoria (escalas, graus) e estimativa de tom
   src/components/    Componentes visuais
