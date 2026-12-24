@@ -52,10 +52,10 @@ export default function HomePage() {
         </Col>
         <Col xs={24} sm={12}>
           <Badge.Ribbon text="Em breve" color="gold">
-            <Card hoverable onClick={() => navigate('/aprender')} style={{ height: '100%' }}>
+            <Card hoverable onClick={() => navigate('/treino')} style={{ height: '100%' }}>
               <Flex vertical gap={8}>
                 <Text strong style={{ fontSize: 16 }}>
-                  <BulbOutlined style={{ color: token.colorPrimary }} /> Aprender de cabeça
+                  <BulbOutlined style={{ color: token.colorPrimary }} /> Treino de harmonia
                 </Text>
                 <Paragraph type="secondary" style={{ margin: 0 }}>
                   Exercícios práticos para achar o tom e os graus sozinho, sem depender do app.

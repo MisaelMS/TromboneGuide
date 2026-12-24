@@ -37,6 +37,7 @@ import { majorKey, relativeMinor, type Degree, type KeyInfo } from '../music/the
 import { ChromaBars } from '../components/ChromaBars';
 import { SoundWaves } from '../components/SoundWaves';
 import { PageHeader } from '../components/PageHeader';
+import { StyleTheoryCard } from '../components/StyleTheoryCard';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -60,7 +61,6 @@ function sourceLabel(icon: ReactNode, text: string) {
   );
 }
 
-const STYLE_PREVIEW =['Gospel', 'Samba', 'Pagode', 'MPB', 'Jazz', 'Blues', 'Forró'];
 
 const CONFIDENCE_COLOR ={ alta: 'green', média: 'gold', baixa: 'red' } as const;
 
@@ -379,33 +379,14 @@ export default function KeyFinderPage() {
         )}
       </Card>
 
+      <StyleTheoryCard detectedMajorPc={ready && estimate ? estimate.best.majorPc : null} />
+
       <Card title="Notas que mais aparecem">
         <ChromaBars chroma={update?.chroma ?? null} scale={keys?.major.scale ?? null} />
         <Paragraph type="secondary" style={{ margin: '12px 0 0' }}>
           Em dourado, as notas da escala do tom detectado. Se as barras altas forem quase todas douradas, o palpite
           está coerente com o que se ouve.
         </Paragraph>
-      </Card>
-
-      <Card
-        title={
-          <Flex gap={8} align="center">
-            Teoria por estilo <Tag color="gold">Em breve</Tag>
-          </Flex>
-        }
-      >
-        <Flex vertical gap={12}>
-          <Paragraph type="secondary" style={{ margin: 0 }}>
-            Com o tom definido, você vai escolher o estilo da música e ver o que fazer em cada grau: quais graus o
-            estilo usa, onde cabem ataques, escalas e frases que funcionam.
-          </Paragraph>
-          <Select
-            disabled
-            placeholder="Estilo da música"
-            options={STYLE_PREVIEW.map((s) => ({ value: s, label: s }))}
-            style={{ maxWidth: 280 }}
-          />
-        </Flex>
       </Card>
 
       <Text type="secondary" style={{ textAlign: 'center', fontSize: 12 }}>

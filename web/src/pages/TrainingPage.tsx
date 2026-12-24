@@ -14,13 +14,16 @@ const PLANNED = [
   { title: 'Estilos', text: 'O que fazer em cada grau no gospel, no samba e em outros estilos.' },
 ];
 
-export default function LearnPage() {
+export default function TrainingPage() {
   const navigate = useNavigate();
   const { token } = theme.useToken();
 
   return (
     <Flex vertical gap={16}>
-      <PageHeader title="Aprender de cabeça" subtitle="Treinar para fazer tudo isso sozinho, sem depender do app." />
+      <PageHeader
+        title="Treino de harmonia"
+        subtitle="Exercícios de campo harmônico, graus e percepção para fazer tudo isso sozinho, sem depender do app."
+      />
 
       <Card>
         <Result

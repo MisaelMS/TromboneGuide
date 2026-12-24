@@ -13,5 +13,5 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { path: '/', label: 'Início', icon: <HomeOutlined /> },
   { path: '/tom', label: 'Descobrir o tom', icon: <AudioOutlined /> },
-  { path: '/aprender', label: 'Aprender de cabeça', icon: <BulbOutlined />, soon: true },
+  { path: '/treino', label: 'Treino de harmonia', icon: <BulbOutlined />, soon: true },
 ];
