@@ -38,6 +38,8 @@ export function micSupported(): boolean {
 export class KeyListener {
   private ctx: AudioContext | null = null;
   private analyser: AnalyserNode | null = null;
+  /** Analisador separado, menor e suavizado, só para desenhar as ondas na tela. */
+  private vizAnalyser: AnalyserNode | null = null;
   private source: AudioNode | null = null;
   private stream: MediaStream | null = null;
   private timer: number | null = null;
@@ -64,8 +66,19 @@ export class KeyListener {
       this.analyser = this.ctx.createAnalyser();
       this.analyser.fftSize = FFT_SIZE;
       this.analyser.smoothingTimeConstant = 0;
+      this.vizAnalyser = this.ctx.createAnalyser();
+      this.vizAnalyser.fftSize = 2048;
+      this.vizAnalyser.smoothingTimeConstant = 0.75;
+      // faixa mais larga que o padrão (-100..-30 dB) para as barras não saturarem
+      this.vizAnalyser.minDecibels = -90;
+      this.vizAnalyser.maxDecibels = -10;
     }
     return this.ctx;
+  }
+
+  /** Analisador para visualização (null antes da primeira captura). */
+  get visualizer(): AnalyserNode | null {
+    return this.vizAnalyser;
   }
 
   async startMic(): Promise<void> {
@@ -120,6 +133,7 @@ export class KeyListener {
     this.stopSourceOnly();
     this.source = node;
     node.connect(this.analyser!);
+    node.connect(this.vizAnalyser!);
     this.timer = window.setInterval(() => this.tick(), FRAME_MS);
   }
 
@@ -170,9 +184,10 @@ export class KeyListener {
   private stopSourceOnly() {
     if (this.timer !== null) window.clearInterval(this.timer);
     this.timer = null;
-    if (this.source && this.analyser) {
+    for (const target of [this.analyser, this.vizAnalyser]) {
+      if (!this.source || !target) continue;
       try {
-        this.source.disconnect(this.analyser);
+        this.source.disconnect(target);
       } catch {
         // já desconectado
       }

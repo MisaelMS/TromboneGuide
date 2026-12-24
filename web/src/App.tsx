@@ -2,13 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
   App as AntApp,
+  Badge,
   Button,
   Card,
   Col,
   Empty,
   Flex,
   Layout,
-  Progress,
   Row,
   Segmented,
   Select,
@@ -36,6 +36,7 @@ import {
 } from './audio/keyListener';
 import { majorKey, relativeMinor, type Degree, type KeyInfo } from './music/theory';
 import { ChromaBars } from './components/ChromaBars';
+import { SoundWaves } from './components/SoundWaves';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -181,7 +182,6 @@ export default function App() {
   }, [estimate]);
 
   const levelDb = update?.levelDb ?? -100;
-  const levelPercent = Math.max(0, Math.min(100, ((levelDb + 70) / 70) * 100));
   const weakSignal = running && levelDb < -50;
 
   const sourceHelp: Record<SourceKind, string> = {
@@ -290,13 +290,17 @@ export default function App() {
                 />
               </Flex>
 
-              <div>
-                <Flex justify="space-between">
-                  <Text type="secondary">Nível do som</Text>
+              <Flex vertical gap={8}>
+                <Flex justify="space-between" align="center">
+                  {running ? (
+                    <Badge status="processing" text="Ouvindo…" />
+                  ) : (
+                    <Badge status="default" text="Parado" />
+                  )}
                   <Text type="secondary">Analisado: {(update?.analyzedSeconds ?? 0).toFixed(0)} s</Text>
                 </Flex>
-                <Progress percent={levelPercent} showInfo={false} status={running ? 'active' : 'normal'} />
-              </div>
+                <SoundWaves analyser={running ? listener.visualizer : null} active={running} />
+              </Flex>
 
               {weakSignal && (
                 <Alert type="warning" showIcon title="Som muito baixo: aumente o volume ou aproxime o aparelho." />
