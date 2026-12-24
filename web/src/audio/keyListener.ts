@@ -124,13 +124,15 @@ export class KeyListener {
   }
 
   private attachStream(stream: MediaStream) {
-    this.stream = stream;
     stream.getAudioTracks().forEach((t) => t.addEventListener('ended', () => this.handleEnded()));
-    this.connect(this.ensureContext().createMediaStreamSource(stream));
+    this.connect(this.ensureContext().createMediaStreamSource(stream), stream);
   }
 
-  private connect(node: AudioNode) {
+  private connect(node: AudioNode, stream: MediaStream | null = null) {
+    // primeiro desliga a fonte ANTERIOR; só depois guarda a nova
+    // (guardar antes fazia o microfone recém-aberto ser desligado na hora)
     this.stopSourceOnly();
+    this.stream = stream;
     this.source = node;
     node.connect(this.analyser!);
     node.connect(this.vizAnalyser!);
