@@ -1,4 +1,4 @@
-# Cria o usuário e o banco do TromboneGuide no PostgreSQL local.
+﻿# Cria o usuário e o banco do TromboneGuide no PostgreSQL local.
 # Rode UMA vez, na pasta server:   .\db\setup.ps1
 # Ele pede a senha do usuário "postgres" (a que você definiu ao instalar o PostgreSQL).
 # A senha do usuário do app vem do arquivo server\.env (DATABASE_URL).
